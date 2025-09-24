@@ -23,11 +23,13 @@ access_token_cache = {
 async def fetch_tickets(email: str):
     try:
         if not email:
-            return {
-                "error": "No email provided",
-                "message:": "Failed to fetch tickets",
-                "status": 400,
-            }
+            return JSONResponse(
+                content={
+                    "error": "No email provided",
+                    "message:": "Failed to fetch tickets",
+                },
+                status_code=400,
+            )
 
         url = f"https://desk.zoho.in/api/v1/contacts/search?email={email}"
 
